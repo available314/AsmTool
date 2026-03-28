@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  cpp-dev:
+    build: .
+    image: cpp-dev-x86:latest
+    container_name: cpp-dev-container
+    platform: linux/amd64
+    volumes:
+      # Монтируем текущую директорию в контейнер
+      - .:/workspace
+      # Опционально: монтируем кэш для ускорения сборки
+      - build-cache:/workspace/build
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    command: /bin/bash
+
+volumes:
+  build-cache:
